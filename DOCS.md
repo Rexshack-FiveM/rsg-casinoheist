@@ -78,5 +78,11 @@ Compared with GTA Online: the Big Con approach and disguises, scouting and prepa
 Uses the shared webhook system of rsg-core, channel `casinoheist`. Set `set rsg_webhook_casinoheist "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost`, `LogAdmin`). Use `/webhooktest casinoheist` to check it.
 
+## 1.0.1: police needed
+`Config.MinPolice` is now 1, and it counts officers on duty in rsg-police (without rsg-police: everybody working the job). `/casinoheist` skips it, so staff can test alone.
+
+## 1.0.2: automatic balance
+The cost of the plan does not follow the automatic balance of rsg-economy 1.4.0, which can change what the heist pays.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

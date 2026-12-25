@@ -32,6 +32,7 @@ See DOCS.md for details and for what is not in it.
 ## Police and reputation
 - **Police alert:** when the alarm goes off, everybody working as police is told, and the casino is marked on their map for 3 minutes.
 - Whoever is working as police or medic cannot take part.
+- At least 1 officer has to be on duty when the crew goes in (`Config.MinPolice`).
 - **Reputation:** everybody who is paid gets 15 Street points and loses 15 Citizen points, when rsg-reputation is running. Change it with `Config.Reputation`, or set it to `false`.
 
 ## Discord log

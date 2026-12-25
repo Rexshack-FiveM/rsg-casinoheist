@@ -47,6 +47,15 @@ local function police()
     end
     return list
 end
+
+-- Officers on duty, for Config.MinPolice. Without rsg-police everybody working the job counts.
+local function onDuty()
+    if GetResourceState('rsg-police') == 'started' then
+        local ok, list = pcall(function() return exports['rsg-police']:GetOfficers() end)
+        if ok and type(list) == 'table' then return #list end
+    end
+    return #police()
+end
 local function log(on, event, src, title, level, fields)
     if on then core:Log('casinoheist', event, { src = src, title = title, level = level, fields = fields }) end
 end
@@ -274,7 +283,7 @@ local function waitOf(src)
     local cid = core:GetCitizenId(src)
     return math.max(0, math.ceil(((cooldown[cid] or 0) + Config.PlayerCooldown * 60 - os.time()) / 60))
 end
-local function price(approach) return math.floor(Economy.Price('fare', Config.Approach[approach].cost)) end
+local function price(approach) return math.floor(Economy.Price('fare', Config.Approach[approach].cost, 'cost')) end
 
 -- What stops somebody from taking part, or nil.
 local function refuse(src)
@@ -373,7 +382,7 @@ Callback.register('start', function(src)
         return pos and core:IsDead(id) == false and GetPlayerRoutingBucket(id) == 0 and GetVehiclePedIsIn(ped, false) == 0 and near(id, e.door, dist) and not blocked[jobOf(id)]
     end
     if not there(src, 3.0) then return fail('err_door') end
-    if #police() < Config.MinPolice then return fail('err_police') end
+    if not h.staff and Config.MinPolice > 0 and onDuty() < Config.MinPolice then return fail('err_police') end
     local going = {}
     each(h, nil, function(id) if id == src or there(id, Config.CrewDistance) then going[#going + 1] = id end end)
     if #going < Config.MinCrew then return fail('err_crew', Config.MinCrew) end

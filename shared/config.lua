@@ -8,7 +8,7 @@ Config.PlayerCooldown = 120   -- minutes before a character who went in can go i
 Config.CasinoCooldown = 45    -- minutes after a heist before the next crew can plan one
 Config.PlanMinutes = 30       -- a plan that is not carried out in this time is dropped
 Config.HeistMinutes = 45      -- the longest a crew can be inside
-Config.MinPolice = 0          -- police that have to be on duty
+Config.MinPolice = 1          -- officers on duty (rsg-police) needed before it can start (0: none). The staff test command skips this
 Config.BlockedJobs = { 'police', 'ambulance' } -- whoever is working one of these cannot take part
 
 -- The two ways to do it. cost is paid by the leader when the crew goes in (rsg-economy's fare multiplier is applied on top).
