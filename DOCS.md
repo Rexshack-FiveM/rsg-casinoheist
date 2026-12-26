@@ -36,7 +36,7 @@ One kind of loot for each heist, chosen by `weight`. A trolley pays for the part
 | `PlayerCooldown`, `CasinoCooldown`, `PlanMinutes`, `HeistMinutes` | How often and how long |
 | `Approach` | Cost, and seconds in the vault |
 | `UseTarget`, `Reach`, `CrewDistance` | Using things |
-| `SwipeSeconds`, `FuseSeconds`, `Drill`, `Hack` | Doors and puzzles |
+| `SwipeSeconds`, `FuseSeconds`, `Drill`, `Hack`, `GatePuzzles`, `GateLevel` | Doors and puzzles |
 | `Loot`, `TrolleySeconds`, `GasDamage`, `GasGrab` | The vault |
 | `EscapeMinutes`, `BuyerDistance`, `PayTo` | The buyer |
 | `Guards` | Health, aim, weapons, senses, reinforcements |
@@ -89,6 +89,9 @@ With rsg-cctv running, the cameras outside the casino save who goes in with the 
 
 ## 1.1.1: fixes
 A player who is cuffed or in jail (rsg-police) can no longer plan the heist or go in, which took them away from the officers. A bag dropped inside by a knocked-out member can only be picked up once. A changed game client could take the same bag again and again.
+
+## 1.2.0: more puzzles at the gates
+With rsg-puzzles running, each gate in the vault asks for a fingerprint, a circuit board or a password, picked at random in every heist (`Config.GatePuzzles`). `Config.GateLevel` sets how hard the new ones are. Without rsg-puzzles all gates have fingerprints as before.
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

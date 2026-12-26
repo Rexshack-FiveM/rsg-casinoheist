@@ -336,7 +336,7 @@ end
 local function newPlan(src, approach, staff)
     nextId = nextId + 1
     local h = { id = nextId, approach = approach, leader = src, stage = 'plan', members = {}, nextNo = 0, till = os.time() + Config.PlanMinutes * 60, staff = staff or nil,
-        bags = {}, ents = {}, guards = {}, waves = {}, gates = {}, locks = {}, swipes = {}, pot = 0 }
+        bags = {}, ents = {}, guards = {}, waves = {}, gates = {}, kinds = {}, locks = {}, swipes = {}, pot = 0 }
     heist = h
     newMember(h, src)
     return h
@@ -547,8 +547,19 @@ Callback.register('stop', function(src)
     return true
 end)
 
----------------------------------------------------------------- the gates in the vault: which four pieces belong to the fingerprint
-local function puzzle()
+---------------------------------------------------------------- the gates in the vault
+-- A puzzle of rsg-puzzles for a player: its number, or nil when it cannot be used. Its result can be asked once.
+local function newPuzzle(src, kind, level)
+    if GetResourceState('rsg-puzzles') ~= 'started' then return nil end
+    local ok, id = pcall(function() return exports['rsg-puzzles']:Create(src, kind, level) end)
+    return ok and id or nil
+end
+local function puzzleResult(src, id)
+    local ok, how = pcall(function() return exports['rsg-puzzles']:Result(src, id) end)
+    return ok and how or nil
+end
+
+local function puzzle() -- which four pieces belong to the fingerprint
     local target = math.random(1, 99999)
     local pieces, answer = {}, {}
     for part = 1, 4 do
@@ -570,6 +581,12 @@ Callback.register('gate', function(src, n)
     if working(h, 'gate', n) then return fail('err_taken') end
     local now = GetGameTimer()
     if m.lockedTill and m.lockedTill > now then return fail('err_locked', math.ceil((m.lockedTill - now) / 1000)) end
+    h.kinds[n] = h.kinds[n] or #Config.GatePuzzles > 0 and Config.GatePuzzles[math.random(#Config.GatePuzzles)] or 'fingerprint'
+    local id = h.kinds[n] ~= 'fingerprint' and newPuzzle(src, h.kinds[n], Config.GateLevel)
+    if id then
+        m.work = { kind = 'gate', n = n, at = now, id = id }
+        return { ok = true, id = id }
+    end
     local p, answer = puzzle()
     m.work = { kind = 'gate', n = n, at = now, answer = answer, tries = Config.Hack.tries }
     return { ok = true, puzzle = p, tries = Config.Hack.tries, seconds = Config.Hack.seconds }
@@ -577,7 +594,7 @@ end)
 Callback.register('gateTry', function(src, picked)
     local h, m = inside(src)
     local w = m and m.work
-    if not w or w.kind ~= 'gate' or h.stage ~= 'vault' or type(picked) ~= 'table' or #picked ~= 4 then return fail('err_generic') end
+    if not w or w.kind ~= 'gate' or w.id or h.stage ~= 'vault' or type(picked) ~= 'table' or #picked ~= 4 then return fail('err_generic') end
     local now, right, seen = GetGameTimer(), 0, {}
     for i = 1, 4 do
         local p = int(picked[i], 1, 8)
@@ -595,6 +612,23 @@ Callback.register('gateTry', function(src, picked)
     if w.tries > 0 then return { ok = false, err = 'hack_wrong', right = right, tries = w.tries } end
     m.work, m.lockedTill = nil, now + Config.Hack.lock * 1000
     return { ok = false, err = 'err_locked', arg = Config.Hack.lock, over = true }
+end)
+
+-- The end of a puzzle of rsg-puzzles.
+Callback.register('gateDone', function(src)
+    local h, m = inside(src)
+    local w = m and m.work
+    if not w or w.kind ~= 'gate' or not w.id then return fail('err_generic') end
+    m.work = nil
+    local how = puzzleResult(src, w.id)
+    if how == 'failed' then
+        m.lockedTill = GetGameTimer() + Config.Hack.lock * 1000
+        return fail('err_locked', Config.Hack.lock)
+    end
+    if how ~= 'solved' or h.stage ~= 'vault' or not near(src, Casino.gates[w.n][3], Config.Reach) then return fail('err_generic') end
+    h.gates[w.n] = true
+    sync(h)
+    return { ok = true }
 end)
 
 ---------------------------------------------------------------- the trolleys

@@ -31,6 +31,10 @@ Config.Drill = {
     jam = 4,                  -- seconds lost when it overheats
 }
 Config.Hack = { tries = 3, lock = 10, seconds = 45 } -- the fingerprint: wrong answers, seconds locked after that, and time for each picture
+-- The locks of the gates in the vault. Each gate gets one of these at random in every heist: 'fingerprint', and from rsg-puzzles 'circuit'
+-- (line up the blocks of a circuit board) and 'password' (put letters in order). Without rsg-puzzles all of them are fingerprints.
+Config.GatePuzzles = { 'fingerprint', 'circuit', 'password' }
+Config.GateLevel = 'normal'   -- how hard the ones of rsg-puzzles are: 'easy', 'normal' or 'hard'. Tries and time are in its config
 
 -- What is in the vault. One kind for each heist. value: dollars for a full trolley. weight: how often it comes up.
 Config.Loot = {

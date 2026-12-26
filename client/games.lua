@@ -1,4 +1,4 @@
--- What the crew does with their hands: the drill, the explosives and the fingerprint. The server gives the task and checks the result.
+-- What the crew does with their hands: the drill, the explosives and the gates. The server gives the task and checks the result.
 local DRILL = 'anim_heist@hs3f@ig9_vault_drill@drill@'
 local HACK = 'anim_heist@hs3f@ig1_hack_keypad@arcade@male@'
 local V = Casino.vaultDoor
@@ -141,7 +141,18 @@ RegisterNetEvent('rsg-casinoheist:client:fuse', function(seconds_)
     end
 end)
 
----------------------------------------------------------------- the fingerprint at a gate
+---------------------------------------------------------------- the lock of a gate: a fingerprint, or a puzzle of rsg-puzzles
+-- A puzzle of rsg-puzzles. Waits for its end: 'solved', 'failed' or 'stopped', also when that resource is restarted meanwhile.
+local function shared(id, at, reach)
+    local how, done
+    CreateThread(function()
+        local ok, res = pcall(function() return exports['rsg-puzzles']:Play(id, { at = at, reach = reach }) end)
+        how, done = ok and res, true
+    end)
+    while not done and GetResourceState('rsg-puzzles') == 'started' do Wait(50) end
+    return how or 'stopped'
+end
+
 function Heist.hack(n)
     Heist.doing(function()
         local pad, ped = Casino.gates[n][3], PlayerPedId()
@@ -157,7 +168,13 @@ function Heist.hack(n)
             if phone then AttachEntityToEntity(phone, ped, GetPedBoneIndex(ped, 28422), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, false, false, false, 2, true) end
             TaskPlayAnim(ped, HACK, 'hack_loop_var_01', 4.0, -4.0, -1, 1, 0.0, false, false, false)
         end
-        local done = play({ kind = 'hack', puzzle = res.puzzle, tries = res.tries, seconds = res.seconds }, pad)
+        local done
+        if res.id then
+            local how = shared(res.id, pad, Config.Reach + 2.0)
+            done = how ~= 'stopped' and Heist.call('gateDone') ~= nil
+        else
+            done = play({ kind = 'hack', puzzle = res.puzzle, tries = res.tries, seconds = res.seconds }, pad)
+        end
         if done then
             PlaySoundFrontend(-1, 'Hack_Success', 'DLC_HEIST_BIOLAB_PREP_HACKING_SOUNDS', true)
         else
@@ -169,7 +186,12 @@ function Heist.hack(n)
     end)
 end
 
-AddEventHandler('rsg-casinoheist:client:changed', function(h) if not h or h.state ~= 'in' then closeGame(false) end end)
+AddEventHandler('rsg-casinoheist:client:changed', function(h)
+    if not h or h.state ~= 'in' then
+        closeGame(false)
+        if Heist.busy and GetResourceState('rsg-puzzles') == 'started' then exports['rsg-puzzles']:Stop() end
+    end
+end)
 AddEventHandler('onResourceStop', function(res)
     if res == GetCurrentResourceName() and game then
         SetNuiFocusKeepInput(false)

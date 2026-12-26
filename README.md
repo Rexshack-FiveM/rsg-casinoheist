@@ -11,7 +11,7 @@ A heist on the vault of the Diamond Casino for one to four players. The casino's
 3. **Get down to the basement** with the lift or the stairs.
 4. **Two security doors.** Two people swipe a key card on both sides within 6 seconds. Somebody who is alone only swipes one.
 5. **The vault door.** Quiet: drill both locks without overheating the drill. Loud: plant explosives on both sides and get back.
-6. **The vault.** Cash, gold or diamonds on eight trolleys, some of them behind gates. A gate opens when you find the four pieces of a fingerprint. `X` stops emptying a trolley, and you keep what you have. After 4 minutes (loud: 3:20) gas comes in.
+6. **The vault.** Cash, gold or diamonds on eight trolleys, some of them behind gates. A gate opens when you solve its lock: a fingerprint, a circuit board or a password. `X` stops emptying a trolley, and you keep what you have. After 4 minutes (loud: 3:20) gas comes in.
 7. **Get out** through either entrance and bring the loot to the buyer within 15 minutes. When nobody is on the way any more, everything that was delivered is shared equally by those who reached the buyer.
 
 Whoever is knocked out inside loses their bag, but the others can pick it up. Outside it is gone.
@@ -47,6 +47,9 @@ With rsg-cctv running, the cameras outside the casino save who goes in with the 
 
 ## 1.1.1: fixes
 A player who is cuffed or in jail (rsg-police) can no longer plan the heist or go in, which took them away from the officers. A bag dropped inside by a knocked-out member can only be picked up once. A changed game client could take the same bag again and again.
+
+## 1.2.0: more puzzles at the gates
+With rsg-puzzles running, each gate in the vault asks for a fingerprint, a circuit board or a password, picked at random in every heist (`Config.GatePuzzles`). `Config.GateLevel` sets how hard the new ones are. Without rsg-puzzles all gates have fingerprints as before.
 
 ## Support
 - https://buymeacoffee.com/rexshack
