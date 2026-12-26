@@ -180,11 +180,21 @@ local function working(h, kind, n)
 end
 
 ---------------------------------------------------------------- alarm and guards
+-- What the security cameras of rsg-cctv make of the alarm: nil (no cameras, or no rsg-cctv), true (they saw it) or false (they are dark, and
+-- the police already got a vague warning instead of this one).
+local function cameras(site, people)
+    if GetResourceState('rsg-cctv') ~= 'started' then return nil end
+    local ok, res = pcall(function() return exports['rsg-cctv']:Alarm(site, people, 'robbery') end)
+    if ok then return res end
+end
 local function alarm(h)
     if h.alarm or heist ~= h then return end
     h.alarm = os.time()
     tell(h, 'in', 'alarm', 'warn', 'bell')
-    if Config.Police.alert then
+    if not Config.Police.alert then return end
+    local people = {}
+    for src in pairs(h.members) do people[#people + 1] = src end
+    if cameras('casino', people) ~= false then
         for _, id in ipairs(police()) do TriggerClientEvent('rsg-casinoheist:client:police', id) end
     end
 end
@@ -421,6 +431,8 @@ Callback.register('cross', function(src)
     local m = h and h.members[src]
     if not m or m.state ~= 'cross' or core:IsDead(src) ~= false or GetPlayerRoutingBucket(src) ~= 0 then return fail('err_generic') end
     if not near(src, Casino.entrances[h.approach].door, Config.CrewDistance + 10.0) then return fail('err_door') end
+    -- The cameras outside see who goes in. Inside there are only the guards.
+    if GetResourceState('rsg-cctv') == 'started' then pcall(function() exports['rsg-cctv']:Crime(src, 'robbery', 'casino') end) end
     grace(src)
     SetPlayerRoutingBucket(src, BUCKET)
     m.state, m.inAt = 'in', os.time()

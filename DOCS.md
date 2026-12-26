@@ -84,5 +84,8 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 ## 1.0.2: automatic balance
 The cost of the plan does not follow the automatic balance of rsg-economy 1.4.0, which can change what the heist pays.
 
+## 1.1.0: security cameras
+With rsg-cctv running, the cameras outside the casino save who goes in with the crew. When they are dark at the time of the alarm, the police only hear which part of the map it is. There are no cameras inside. Without rsg-cctv nothing changes.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

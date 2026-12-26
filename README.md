@@ -42,6 +42,9 @@ Logged: heists started (`Config.LogStart`), paid (`Config.LogPaid`), failed (`Co
 ## Credits
 Most positions inside the casino were first worked out by PappaNiels in [FiveM-Diamond-Casino-Heist](https://github.com/PappaNiels/FiveM-Diamond-Casino-Heist).
 
+## 1.1.0: security cameras
+With rsg-cctv running, the cameras outside the casino save who goes in with the crew. When they are dark at the time of the alarm, the police only hear which part of the map it is. There are no cameras inside. Without rsg-cctv nothing changes.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

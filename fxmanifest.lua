@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-casinoheist'
 author 'RexShack'
-version '1.0.2'
+version '1.1.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-casinoheist'
 description 'RSG casino heist for FiveM for GTA V Enhanced: plan it, get past the guards, open the vault of the Diamond Casino and bring the money to the buyer'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/locations.lua' }
