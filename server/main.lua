@@ -411,9 +411,9 @@ Callback.register('start', function(src)
     h.stage, h.startedAt = 'gate1', now
     for _, id in ipairs(going) do h.members[id].state, h.members[id].crossAt = 'cross', now end -- first, so that dropping the others does not end it
     each(h, nil, function(id) if not isGoing[id] then drop(id, 'left_behind') end end)
-    local pick, sum = 0, 0
+    local sum = 0
     for _, l in ipairs(Config.Loot) do sum = sum + l.weight end
-    pick = math.random() * sum
+    local pick = math.random() * sum
     for _, l in ipairs(Config.Loot) do
         h.loot, pick = l, pick - l.weight
         if pick <= 0 then break end

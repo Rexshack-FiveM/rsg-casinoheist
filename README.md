@@ -51,6 +51,9 @@ A player who is cuffed or in jail (rsg-police) can no longer plan the heist or g
 ## 1.2.0: more puzzles at the gates
 With rsg-puzzles running, each gate in the vault asks for a fingerprint, a circuit board or a password, picked at random in every heist (`Config.GatePuzzles`). `Config.GateLevel` sets how hard the new ones are. Without rsg-puzzles all gates have fingerprints as before.
 
+## 1.2.1: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
