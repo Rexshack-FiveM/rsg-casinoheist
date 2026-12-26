@@ -123,6 +123,7 @@
   "hack_four": "Wybierz dokładnie cztery części.",
   "hack_wrong": "Źle. Zgadza się %s z 4.",
   "err_generic": "To się nie udało.",
+  "err_cuffed": "Nie podczas zatrzymania.",
   "err_far": "Podejdź do organizatora.",
   "err_job": "Nie możesz tego robić na służbie.",
   "err_busy": "Zajmuje się tym inna ekipa. Wróć później.",

@@ -30,6 +30,12 @@ local function near(src, p, dist)
 end
 local function anticheat() return GetResourceState('rsg-anticheat') == 'started' and exports['rsg-anticheat'] or nil end
 local function grace(src) local a = anticheat() if a then a:Grace(src, 12) end end
+-- Cuffed or in jail (rsg-police).
+local function held(src)
+    if GetResourceState('rsg-police') ~= 'started' then return false end
+    local ok, yes = pcall(function() return exports['rsg-police']:IsCuffed(src) or exports['rsg-police']:IsJailed(src) end)
+    return ok and yes == true
+end
 local function jobOf(src)
     local j = core:GetJob(src)
     return j and j.name or ''
@@ -300,6 +306,7 @@ local function refuse(src)
     local _, ped = posOf(src)
     if not core:GetCitizenId(src) or core:IsDead(src) or not ped then return 'err_generic' end
     if GetPlayerRoutingBucket(src) ~= 0 or not near(src, Casino.planner.at, 3.0) then return 'err_far' end
+    if held(src) then return 'err_cuffed' end
     if blocked[jobOf(src)] then return 'err_job' end
 end
 
@@ -389,8 +396,9 @@ Callback.register('start', function(src)
     local e, now = Casino.entrances[h.approach], os.time()
     local function there(id, dist)
         local pos, ped = posOf(id)
-        return pos and core:IsDead(id) == false and GetPlayerRoutingBucket(id) == 0 and GetVehiclePedIsIn(ped, false) == 0 and near(id, e.door, dist) and not blocked[jobOf(id)]
+        return pos and core:IsDead(id) == false and GetPlayerRoutingBucket(id) == 0 and GetVehiclePedIsIn(ped, false) == 0 and near(id, e.door, dist) and not blocked[jobOf(id)] and not held(id)
     end
+    if held(src) then return fail('err_cuffed') end
     if not there(src, 3.0) then return fail('err_door') end
     if not h.staff and Config.MinPolice > 0 and onDuty() < Config.MinPolice then return fail('err_police') end
     local going = {}
@@ -606,7 +614,8 @@ end)
 -- The bag of somebody who was knocked out.
 Callback.register('bag', function(src, id)
     local h, m = inside(src)
-    local b = h and h.bags[int(id, 1, 65535) or 0]
+    id = int(id, 1, 65535) -- also the key that is cleared below: '3' and 3 must not be two bags
+    local b = h and id and h.bags[id]
     if not b or m.work or not near(src, b.pos, Config.Reach + 1.0) then return fail('err_generic') end
     h.bags[id] = nil
     m.bag = m.bag + b.value

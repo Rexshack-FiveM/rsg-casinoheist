@@ -123,6 +123,7 @@
   "hack_four": "Elige exactamente cuatro piezas.",
   "hack_wrong": "Mal. %s de 4 son correctas.",
   "err_generic": "Eso no ha funcionado.",
+  "err_cuffed": "No mientras estés detenido.",
   "err_far": "Acércate al planificador.",
   "err_job": "No puedes hacer eso estando de servicio.",
   "err_busy": "Otro equipo está en ello. Vuelve más tarde.",

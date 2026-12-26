@@ -87,5 +87,8 @@ The cost of the plan does not follow the automatic balance of rsg-economy 1.4.0,
 ## 1.1.0: security cameras
 With rsg-cctv running, the cameras outside the casino save who goes in with the crew. When they are dark at the time of the alarm, the police only hear which part of the map it is. There are no cameras inside. Without rsg-cctv nothing changes.
 
+## 1.1.1: fixes
+A player who is cuffed or in jail (rsg-police) can no longer plan the heist or go in, which took them away from the officers. A bag dropped inside by a knocked-out member can only be picked up once. A changed game client could take the same bag again and again.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

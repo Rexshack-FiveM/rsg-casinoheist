@@ -123,6 +123,7 @@
   "hack_four": "Pick exactly four pieces.",
   "hack_wrong": "Wrong. %s of 4 are right.",
   "err_generic": "That did not work.",
+  "err_cuffed": "Not while you are in custody.",
   "err_far": "Walk up to the planner.",
   "err_job": "You cannot do that while you are on duty.",
   "err_busy": "Another crew is on it. Come back later.",

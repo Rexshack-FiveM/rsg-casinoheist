@@ -123,6 +123,7 @@
   "hack_four": "Choisis exactement quatre pièces.",
   "hack_wrong": "Faux. %s sur 4 sont bonnes.",
   "err_generic": "Ça n'a pas marché.",
+  "err_cuffed": "Pas pendant votre détention.",
   "err_far": "Approche-toi de l'organisateur.",
   "err_job": "Tu ne peux pas faire ça en service.",
   "err_busy": "Une autre équipe est dessus. Reviens plus tard.",

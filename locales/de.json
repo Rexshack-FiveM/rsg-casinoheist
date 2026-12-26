@@ -123,6 +123,7 @@
   "hack_four": "Wähle genau vier Teile.",
   "hack_wrong": "Falsch. %s von 4 stimmen.",
   "err_generic": "Das hat nicht geklappt.",
+  "err_cuffed": "Nicht, solange du in Gewahrsam bist.",
   "err_far": "Geh näher an den Planer heran.",
   "err_job": "Das geht nicht, während du im Dienst bist.",
   "err_busy": "Eine andere Crew ist dran. Komm später wieder.",
